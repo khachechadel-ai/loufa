@@ -1,0 +1,177 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Happy Valentine's Day</title>
+    <style>
+      body {
+        background: linear-gradient(
+          45deg,
+          #ff69b4,
+          #ff1493
+        ); /* Pink to red gradient */
+        font-family: Arial, sans-serif;
+        color: white;
+        text-align: center;
+        height: 100vh;
+        margin: 0;
+        position: relative;
+        overflow: hidden;
+      }
+      .emoji {
+        position: absolute;
+        font-size: 50px;
+        opacity: 1;
+        z-index: 0; /* always behind */
+        pointer-events: none; /* can't overlap interactions */
+        animation: bounceAround 4s infinite ease-in-out;
+      }
+
+      /* Different delays for each emoji to make them bounce at different times */
+      .emoji:nth-child(1) {
+        top: 10%;
+        left: 20%;
+        animation-delay: 0s;
+      }
+      .emoji:nth-child(2) {
+        top: 20%;
+        left: 70%;
+        animation-delay: 0.5s;
+      }
+      .emoji:nth-child(3) {
+        top: 30%;
+        left: 10%;
+        animation-delay: 1s;
+      }
+      .emoji:nth-child(4) {
+        top: 40%;
+        left: 80%;
+        animation-delay: 1.5s;
+      }
+      .emoji:nth-child(5) {
+        top: 50%;
+        left: 30%;
+        animation-delay: 2s;
+      }
+      .emoji:nth-child(6) {
+        top: 60%;
+        left: 60%;
+        animation-delay: 2.5s;
+      }
+      .emoji:nth-child(7) {
+        top: 70%;
+        left: 15%;
+        animation-delay: 3s;
+      }
+      .emoji:nth-child(8) {
+        top: 80%;
+        left: 75%;
+        animation-delay: 3.5s;
+      }
+      .emoji:nth-child(9) {
+        top: 15%;
+        left: 50%;
+        animation-delay: 0.2s;
+      }
+      .emoji:nth-child(10) {
+        top: 85%;
+        left: 40%;
+        animation-delay: 0.8s;
+      }
+      @keyframes bounceAround {
+        0%,
+        100% {
+          transform: translate(0, 0);
+        }
+        25% {
+          transform: translate(20px, -30px);
+        }
+        50% {
+          transform: translate(-20px, 30px);
+        }
+        75% {
+          transform: translate(30px, -20px);
+        }
+      }
+      .main-text {
+        position: absolute;
+        top: 50%;
+        left: 50%;
+        transform: translate(-50%, -50%);
+        font-size: 3em;
+        font-weight: bold;
+        text-shadow: 2px 2px 4px rgba(0, 0, 0, 0.5);
+
+        /* NEW */
+        background: rgba(255, 255, 255, 0.15);
+        padding: 20px 40px;
+        border: 4px solid white;
+        border-radius: 20px;
+
+        z-index: 2; /* above emojis */
+      }
+
+      .cat {
+        position: absolute;
+        top: 15%;
+        right: 5%;
+        width: 350px;
+        animation: bounce 2s infinite;
+        z-index: 2; /* above emojis */
+      }
+
+      @keyframes bounce {
+        0%,
+        20%,
+        50%,
+        80%,
+        100% {
+          transform: translateY(0);
+        }
+        40% {
+          transform: translateY(-10px);
+        }
+        60% {
+          transform: translateY(-5px);
+        }
+      }
+      .button {
+        position: absolute;
+        bottom: 10%;
+        left: 10%;
+        background-color: #ff1493;
+        color: white;
+        border: none;
+        padding: 15px 30px;
+        font-size: 1.2em;
+        border-radius: 10px;
+        cursor: pointer;
+        text-decoration: none;
+        box-shadow: 0 4px 8px rgba(0, 0, 0, 0.3);
+        z-index: 1; /* Above emojis */
+      }
+      .button:hover {
+        background-color: #ff69b4;
+      }
+    </style>
+  </head>
+  <body>
+    <!-- Multiple emojis bouncing around -->
+    <div class="emoji">🌸</div>
+    <div class="emoji">💋</div>
+    <div class="emoji">🌹</div>
+    <div class="emoji">💕</div>
+    <div class="emoji">🌷</div>
+    <div class="emoji">😘</div>
+    <div class="emoji">🌺</div>
+    <div class="emoji">❤️</div>
+    <div class="emoji">🌻</div>
+    <div class="emoji">💖</div>
+
+    <div class="main-text">Happy Valentine's Day My loufty</div>
+    <img src="dog.png" class="cat" alt="cat holding heart" />
+    <!-- Cat carrying a heart -->
+    <a href="page2.html" class="button">click her</a>
+  </body>
+</html>

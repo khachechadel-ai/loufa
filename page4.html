@@ -1,0 +1,153 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Music Love Page</title>
+
+    <style>
+      .back-btn {
+        position: absolute;
+        bottom: 30px;
+        right: 40px;
+        text-align: center;
+        color: white;
+        font-weight: bold;
+      }
+
+      .heart-back {
+        font-size: 50px;
+        cursor: pointer;
+        transition: 0.3s;
+      }
+
+      .heart-back:hover {
+        transform: scale(1.2);
+      }
+
+      .top-title {
+        position: absolute;
+        top: 0;
+        left: 0;
+        width: 100%;
+        background: linear-gradient(45deg, #ff69b4, #ff1493); /* same as page */
+        color: white;
+        font-size: 48px;
+        font-weight: bold;
+        padding: 20px 30px;
+        font-family: cursive;
+        text-align: left;
+      }
+
+      body {
+        margin: 0;
+        height: 100vh;
+        display: flex;
+        justify-content: center;
+        align-items: center;
+        background: linear-gradient(45deg, #ff69b4, #ff1493);
+        font-family: Arial, sans-serif;
+      }
+
+      .container {
+        background: white;
+        padding: 30px;
+        border-radius: 25px;
+        box-shadow: 0 10px 25px rgba(0, 0, 0, 0.3);
+        display: flex;
+        gap: 40px;
+        align-items: center;
+      }
+
+      /* Vinyl */
+      .vinyl {
+        width: 260px;
+        height: 260px;
+        border-radius: 50%;
+        object-fit: cover;
+        box-shadow: 0 0 20px rgba(0, 0, 0, 0.4);
+      }
+
+      .spin {
+        animation: spin 5s linear infinite;
+      }
+
+      @keyframes spin {
+        from {
+          transform: rotate(0deg);
+        }
+        to {
+          transform: rotate(360deg);
+        }
+      }
+
+      /* Heart Button */
+      .heart-btn {
+        font-size: 70px;
+        cursor: pointer;
+        color: #b784c4; /* mauve */
+        transition: 0.3s;
+        user-select: none;
+      }
+
+      .heart-btn:hover {
+        transform: scale(1.2);
+      }
+
+      /* QR Code */
+      .qrcode {
+        width: 200px;
+        border-radius: 15px;
+        box-shadow: 0 5px 15px rgba(0, 0, 0, 0.3);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="back-btn">
+      <p>Click me</p>
+      <div class="heart-back" onclick="goHome()">💖</div>
+    </div>
+
+    <div class="top-title">A song for you Loufty</div>
+
+    <div class="container">
+      <!-- Vinyl -->
+      <img src="vin.png" class="vinyl" id="vinyl" />
+
+      <!-- Heart Play Button -->
+      <div class="heart-btn" id="heart">💜</div>
+
+      <!-- QR -->
+      <img src="qr.png" class="qrcode" />
+    </div>
+
+    <!-- Hidden Audio -->
+    <audio id="audio">
+      <source src="music.mp3" type="audio/mpeg" />
+    </audio>
+    <script>
+      function goHome() {
+        window.location.href = "index.html";
+      }
+    </script>
+
+    <script>
+      const audio = document.getElementById("audio");
+      const vinyl = document.getElementById("vinyl");
+      const heart = document.getElementById("heart");
+
+      heart.addEventListener("click", () => {
+        if (audio.paused) {
+          audio.play();
+          vinyl.classList.add("spin");
+          heart.textContent = "💟"; // glowing heart when playing
+        } else {
+          audio.pause();
+          vinyl.classList.remove("spin");
+          heart.textContent = "💜";
+        }
+      });
+    </script>
+  </body>
+</html>

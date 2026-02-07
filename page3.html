@@ -1,0 +1,140 @@
+<!DOCTYPE html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>Words from my Heart</title>
+
+    <style>
+      body {
+        margin: 0;
+        font-family: "Comic Sans MS", cursive;
+        background: #f6b6c8;
+        height: 100vh;
+        overflow: hidden;
+      }
+
+      /* Title */
+      .title {
+        position: absolute;
+        top: 15px;
+        left: 30px;
+        font-size: 40px;
+        color: #e53935;
+        font-weight: bold;
+      }
+
+      /* XOXO text */
+      .xoxo {
+        position: absolute;
+        top: 40px;
+        right: 60px;
+        font-size: 40px;
+        color: #e53935;
+        transform: rotate(-10deg);
+      }
+
+      /* Paper note */
+      .note {
+        position: absolute;
+        top: 120px;
+        left: 50%;
+        transform: translateX(-50%);
+        width: 650px; /* bigger width */
+        padding: 45px; /* more inner space */
+        background: #e9d9b8;
+        border-radius: 8px;
+        box-shadow: 0 8px 20px rgba(0, 0, 0, 0.25);
+
+        background-image: repeating-linear-gradient(
+          to bottom,
+          transparent,
+          transparent 34px,
+          rgba(0, 0, 0, 0.15) 35px
+        );
+      }
+
+      /* Note text */
+      .note p {
+        margin: 0;
+        line-height: 34px;
+        font-size: 22px;
+      }
+
+      .red {
+        color: #e53935;
+        font-weight: bold;
+      }
+
+      /* Cat image */
+      .cat {
+        position: absolute;
+        bottom: 10px;
+        left: 20px;
+        width: 260px; /* bigger */
+      }
+
+      /* Click heart */
+      .heart-btn {
+        position: absolute;
+        right: 80px;
+        bottom: 60px;
+        text-align: center;
+        color: #e53935;
+        font-size: 18px;
+      }
+
+      .heart {
+        width: 40px;
+        height: 40px;
+        background: white;
+        margin: auto;
+        border-radius: 50%;
+        box-shadow: 0 4px 10px rgba(0, 0, 0, 0.3);
+        cursor: pointer;
+        position: relative;
+      }
+
+      .heart::before {
+        content: "❤";
+        color: #ff4d6d;
+        font-size: 24px;
+        position: absolute;
+        top: 4px;
+        left: 9px;
+      }
+
+      /* Optional hover glow */
+      .heart:hover {
+        transform: scale(1.1);
+      }
+    </style>
+  </head>
+
+  <body>
+    <div class="title">Words from my Heart</div>
+    <div class="xoxo">xoxo</div>
+
+    <div class="note">
+      <p class="red">To the love of my life Loufa ,</p>
+      <p>you make my life so meaningful</p>
+      <p class="red">and I am so lucky to have you</p>
+      <p>as my valentine this year. I love</p>
+      <p class="red">you wholeheartedly and I can't</p>
+      <p>wait to continue loving you for</p>
+      <p class="red">the rest of my life. I know I tell</p>
+      <p>you this everyday but you are</p>
+      <p class="red">literally the most beautiful girl I know.</p>
+      <p>Anyways, Nhebek ya Mahboulty</p>
+      <p class="red" style="text-align: right">Always, Forever</p>
+    </div>
+
+    <!-- Replace with your cat image -->
+    <img src="dog.png" class="cat" />
+
+    <div class="heart-btn">
+      click me
+      <a href="page4.html" class="heart"></a>
+    </div>
+  </body>
+</html>
